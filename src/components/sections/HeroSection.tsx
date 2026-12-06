@@ -27,10 +27,11 @@ export function HeroSection() {
       ScrollTrigger.create({
         trigger: el,
         start: 'top top',
-        end: 'bottom top',
+        end: 'bottom 48%',
         scrub: true,
-        onEnter: () => setActiveChapter('hero'),
-        onEnterBack: () => setActiveChapter('hero'),
+        onToggle: (self) => {
+          if (self.isActive) setActiveChapter('hero');
+        },
         onUpdate: (self) => {
           const lidPhase = Math.min(1, self.progress * 1.45);
           setHeroLidProgress(lidPhase);

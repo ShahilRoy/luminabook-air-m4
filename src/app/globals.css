@@ -32,9 +32,9 @@
 
 /* Subtle glassmorphic studio panels */
 .studio-glass {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(17, 19, 23, 0.08);
   box-shadow: 0 20px 50px -20px rgba(17, 19, 23, 0.12);
 }

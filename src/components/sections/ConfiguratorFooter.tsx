@@ -43,10 +43,11 @@ export function ConfiguratorFooter() {
 
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 65%',
+        start: 'top 55%',
         end: 'bottom bottom',
-        onEnter: () => setActiveChapter('configurator'),
-        onEnterBack: () => setActiveChapter('configurator'),
+        onToggle: (self) => {
+          if (self.isActive) setActiveChapter('configurator');
+        },
       });
     },
     { scope: sectionRef }
@@ -70,7 +71,7 @@ export function ConfiguratorFooter() {
     <footer
       id="configurator"
       ref={sectionRef}
-      className="relative z-20 mx-auto max-w-6xl px-6 pb-20 pt-24 sm:px-12"
+      className="relative z-20 mx-auto max-w-6xl scroll-mt-20 px-6 pb-20 pt-28 sm:px-12"
     >
       <div className="studio-glass rounded-[32px] p-7 sm:p-12">
         <div className="flex flex-col justify-between gap-6 border-b border-[#111317]/10 pb-8 md:flex-row md:items-end">

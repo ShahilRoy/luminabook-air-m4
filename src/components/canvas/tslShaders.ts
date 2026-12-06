@@ -132,8 +132,8 @@ export function createChassisNodeMaterial(): ChassisShaderController {
   material.clearcoatNode = mix(float(0.28), float(0.0), uXrayMix);
   material.clearcoatRoughnessNode = float(0.18);
 
-  const xrayGlow = xrayColor.mul(fresnel.mul(1.6).add(gridLine.mul(0.55)));
-  const thermalGlow = thermalColor.mul(heatIntensity.mul(0.9));
+  const xrayGlow = xrayColor.mul(fresnel.mul(1.4).add(gridLine.mul(0.55)));
+  const thermalGlow = thermalColor.mul(heatIntensity.mul(1.85));
   material.emissiveNode = xrayGlow
     .mul(uXrayMix)
     .add(thermalGlow.mul(uThermalMix));

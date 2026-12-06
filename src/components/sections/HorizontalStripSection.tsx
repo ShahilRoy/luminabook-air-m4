@@ -37,10 +37,13 @@ export function HorizontalStripSection() {
           pin: true,
           scrub: 1,
           invalidateOnRefresh: true,
-          onEnter: () => setActiveChapter('strip'),
-          onEnterBack: () => setActiveChapter('strip'),
+          onToggle: (self) => {
+            if (self.isActive) setActiveChapter('strip');
+          },
         },
       });
+
+      window.requestAnimationFrame(() => ScrollTrigger.refresh());
     },
     { scope: sectionRef }
   );

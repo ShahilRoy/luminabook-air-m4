@@ -83,10 +83,11 @@ export function DisplayMaskSection() {
 
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 60%',
-        end: 'bottom 40%',
-        onEnter: () => setActiveChapter('display'),
-        onEnterBack: () => setActiveChapter('display'),
+        start: 'top 48%',
+        end: 'bottom 48%',
+        onToggle: (self) => {
+          if (self.isActive) setActiveChapter('display');
+        },
       });
 
       if (frameRef.current) {
@@ -134,9 +135,9 @@ export function DisplayMaskSection() {
     <section
       id="display"
       ref={sectionRef}
-      className="relative z-20 mx-auto max-w-6xl px-6 py-28 sm:px-12"
+      className="relative z-20 mx-auto max-w-6xl scroll-mt-20 px-6 py-28 sm:px-12"
     >
-      <div className="mb-10 max-w-2xl">
+      <div className="studio-glass mb-10 max-w-2xl rounded-3xl p-6 sm:p-8">
         <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#0071e3]">
           Chapter 02 · Kinetic Mask Reveal
         </span>
@@ -154,7 +155,7 @@ export function DisplayMaskSection() {
 
       <div
         ref={frameRef}
-        className="studio-glass relative h-[64vh] min-h-[440px] w-full overflow-hidden rounded-[28px]"
+        className="relative h-[64vh] min-h-[440px] w-full overflow-hidden rounded-[28px] border border-[#111317]/10 bg-white shadow-2xl"
       >
         <Image
           src={studioPhoto.url}

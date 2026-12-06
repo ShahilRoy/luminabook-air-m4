@@ -89,8 +89,8 @@ export function MagneticCursor() {
           height: hasLabel ? 84 : expanded ? 56 : 40,
           marginLeft: hasLabel ? -42 : expanded ? -28 : -20,
           marginTop: hasLabel ? -42 : expanded ? -28 : -20,
-          backgroundColor: hasLabel ? 'rgba(17, 19, 23, 0.88)' : 'rgba(255, 255, 255, 0.14)',
-          backdropFilter: 'blur(4px)',
+          backgroundColor: hasLabel ? 'rgba(17, 19, 23, 0.88)' : 'transparent',
+          backdropFilter: hasLabel ? 'blur(4px)' : 'none',
         }}
       >
         {hasLabel && (

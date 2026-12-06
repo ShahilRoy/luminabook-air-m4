@@ -30,15 +30,13 @@ export function FinishStudioSection() {
 
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => {
-          setShaderXrayOverride(null);
-          setActiveChapter('finish');
-        },
-        onEnterBack: () => {
-          setShaderXrayOverride(null);
-          setActiveChapter('finish');
+        start: 'top 48%',
+        end: 'bottom 48%',
+        onToggle: (self) => {
+          if (self.isActive) {
+            setShaderXrayOverride(null);
+            setActiveChapter('finish');
+          }
         },
       });
     },
@@ -57,7 +55,7 @@ export function FinishStudioSection() {
     <section
       id="finish"
       ref={sectionRef}
-      className="relative z-20 mx-auto flex min-h-screen max-w-6xl items-center px-6 py-24 sm:px-12"
+      className="relative z-20 mx-auto flex min-h-screen max-w-6xl scroll-mt-20 items-center px-6 py-28 sm:px-12"
     >
       <div className="studio-glass w-full max-w-md rounded-[28px] p-7 sm:p-9">
         <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-[#0071e3]">

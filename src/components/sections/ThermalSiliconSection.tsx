@@ -36,10 +36,11 @@ export function ThermalSiliconSection() {
 
       ScrollTrigger.create({
         trigger: el,
-        start: 'top 55%',
-        end: 'bottom 45%',
-        onEnter: () => setActiveChapter('thermal'),
-        onEnterBack: () => setActiveChapter('thermal'),
+        start: 'top 48%',
+        end: 'bottom 48%',
+        onToggle: (self) => {
+          if (self.isActive) setActiveChapter('thermal');
+        },
       });
     },
     { scope: sectionRef }
@@ -65,7 +66,7 @@ export function ThermalSiliconSection() {
     <section
       id="thermal"
       ref={sectionRef}
-      className="relative z-20 mx-auto flex min-h-screen max-w-6xl items-center px-6 py-24 sm:px-12"
+      className="relative z-20 mx-auto flex min-h-screen max-w-6xl scroll-mt-20 items-center px-6 py-28 sm:px-12"
     >
       <div className="studio-glass w-full max-w-lg rounded-[28px] p-7 sm:p-9">
         <div className="flex items-center justify-between gap-4">
