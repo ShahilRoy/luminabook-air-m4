@@ -421,6 +421,19 @@ export function buildLaptopRig(): LaptopRigHandle {
       chassisShader.material.depthWrite = !needsAlpha;
       chassisShader.material.needsUpdate = true;
     }
+
+    // Make keyboard deck & trackpad translucent in X-Ray mode so M4 silicon & copper pipes shine through
+    const deckAlpha = 1.0 - xrayMix * 0.84;
+    if (kbWellMat.transparent !== needsAlpha || tpMat.transparent !== needsAlpha) {
+      kbWellMat.transparent = needsAlpha;
+      kbWellMat.depthWrite = !needsAlpha;
+      kbWellMat.needsUpdate = true;
+      tpMat.transparent = needsAlpha;
+      tpMat.depthWrite = !needsAlpha;
+      tpMat.needsUpdate = true;
+    }
+    kbWellMat.opacity = deckAlpha;
+    tpMat.opacity = deckAlpha;
   };
 
   const setLidAngleDeg = (deg: number) => {
