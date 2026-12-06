@@ -1,9 +1,7 @@
 import * as THREE from 'three/webgpu';
 import {
-  AlphaKey,
   BatchedRenderer,
   Bezier,
-  ColorKey,
   ColorOverLife,
   ConeEmitter,
   ConstantValue,
@@ -37,8 +35,7 @@ function createSoftParticleTexture(): THREE.CanvasTexture {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 64, 64);
   }
-  const tex = new THREE.CanvasTexture(canvas);
-  return tex;
+  return new THREE.CanvasTexture(canvas);
 }
 
 /**
@@ -72,7 +69,6 @@ export function createAirflowParticles(
       startSpeed,
       startSize: new IntervalValue(0.035, 0.085),
       emissionOverTime: emissionRate,
-      maxParticle: 420,
       shape: new ConeEmitter({ radius: 0.08, angle: Math.PI / 9 }),
       material: particleMat,
       renderMode: RenderMode.BillBoard,
@@ -83,17 +79,16 @@ export function createAirflowParticles(
               [new THREE.Vector3(0.0, 0.65, 1.0), 0],
               [new THREE.Vector3(1.0, 0.42, 0.14), 0.75],
               [new THREE.Vector3(1.0, 0.25, 0.1), 1],
-            ].map(([c, pos]) => new ColorKey(c as THREE.Vector3, pos as number)),
-            [new AlphaKey(0.0, 0), new AlphaKey(0.75, 0.2), new AlphaKey(0.0, 1)]
+            ],
+            [
+              [0.0, 0],
+              [0.75, 0.2],
+              [0.0, 1],
+            ]
           )
         ),
         new SizeOverLife(
-          new PiecewiseBezier([
-            [
-              new Bezier(0.4, 1.0, 0.85, 0.0),
-              0,
-            ],
-          ])
+          new PiecewiseBezier([[new Bezier(0.4, 1.0, 0.85, 0.0), 0]])
         ),
       ],
     });

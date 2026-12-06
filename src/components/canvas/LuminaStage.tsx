@@ -282,7 +282,7 @@ export function LuminaStage() {
       envTexture?.dispose();
       renderer?.dispose();
     };
-  }, [setLoadProgress, setRendererBackend, setSceneReady]);
+  }, []);
 
   return (
     <div
