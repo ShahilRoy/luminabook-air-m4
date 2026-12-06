@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-studio-bg: #fafafc;
+  --color-studio-surface: #f1f3f6;
+  --color-studio-card: rgba(255, 255, 255, 0.78);
+  --color-studio-ink: #111317;
+  --color-studio-muted: #5a606c;
+  --color-studio-border: rgba(17, 19, 23, 0.1);
+  --color-studio-accent: #0071e3;
+  --color-studio-thermal: #ff5b1a;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-ink);
+    scroll-behavior: auto !important;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-studio-bg);
+    color: var(--color-studio-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle glassmorphic studio panels */
+.studio-glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(17, 19, 23, 0.08);
+  box-shadow: 0 20px 50px -20px rgba(17, 19, 23, 0.12);
+}
+
+/* Custom cursor hiding only when active on fine-pointer desktop */
+@media (pointer: fine) {
+  html.lumina-has-cursor,
+  html.lumina-has-cursor * {
+    cursor: none !important;
+  }
+}
+
+/* Range input sleek Apple-inspired styling */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0071e3 0%, #ff5b1a 100%);
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #111317;
+  box-shadow: 0 4px 12px rgba(17, 19, 23, 0.25);
+  cursor: pointer;
+}
