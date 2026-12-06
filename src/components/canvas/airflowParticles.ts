@@ -11,6 +11,7 @@ import {
   PiecewiseBezier,
   RenderMode,
   SizeOverLife,
+  Vector3 as QuarksVector3,
 } from 'three.quarks/webgpu';
 
 export interface AirflowSystemHandle {
@@ -76,9 +77,9 @@ export function createAirflowParticles(
         new ColorOverLife(
           new Gradient(
             [
-              [new THREE.Vector3(0.0, 0.65, 1.0), 0],
-              [new THREE.Vector3(1.0, 0.42, 0.14), 0.75],
-              [new THREE.Vector3(1.0, 0.25, 0.1), 1],
+              [new QuarksVector3(0.0, 0.65, 1.0), 0],
+              [new QuarksVector3(1.0, 0.42, 0.14), 0.75],
+              [new QuarksVector3(1.0, 0.25, 0.1), 1],
             ],
             [
               [0.0, 0],
